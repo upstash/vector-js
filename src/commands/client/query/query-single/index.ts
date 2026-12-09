@@ -11,7 +11,7 @@ export class QueryCommand<TMetadata> extends Command<QueryResult<TMetadata>[]> {
   constructor(payload: QueryCommandPayload, options?: QueryCommandOptions) {
     let endpoint: QueryEndpointVariants = "query";
 
-    if ("data" in payload) {
+    if (payload.data !== undefined) {
       endpoint = "query-data";
     } else if (!payload.vector && !payload.sparseVector) {
       throw new UpstashError("Either data, vector or sparseVector should be provided.");
