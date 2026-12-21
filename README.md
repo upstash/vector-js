@@ -1,4 +1,10 @@
-# Upstash Vector Node.js Client &middot; ![license](https://img.shields.io/npm/l/%40upstash%2Fvector) ![npm (scoped)](https://img.shields.io/npm/v/@upstash/vector) ![npm bundle size](https://img.shields.io/bundlejs/size/@upstash/vector) ![npm weekly download](https://img.shields.io/npm/dw/%40upstash%2Fvector) [![skills.sh](https://skills.sh/b/upstash/skills)](https://skills.sh/upstash/skills/upstash-vector-js)
+# Upstash Vector Node.js Client
+
+![license](https://img.shields.io/npm/l/%40upstash%2Fvector)
+![npm (scoped)](https://img.shields.io/npm/v/@upstash/vector)
+![npm bundle size](https://img.shields.io/bundlejs/size/@upstash/vector)
+![npm weekly download](https://img.shields.io/npm/dw/%40upstash%2Fvector)
+[![skills.sh](https://skills.sh/b/upstash/skills)](https://skills.sh/upstash/skills/upstash-vector-js)
 
 > [!NOTE]  
 > **This project is in GA Stage.**
