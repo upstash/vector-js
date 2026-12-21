@@ -37,7 +37,9 @@ npm install @upstash/vector
 
 ### Create Index
 
-Create a new index on [Upstash](https://console.upstash.com/vector)
+> **Using an AI agent?** Give it this prompt: "Read https://upstash.com/get-started.md and set up Upstash, then create a Vector index and add its credentials to my .env". This connects the [Upstash MCP server](https://upstash.com/docs/agent-resources/mcp) and installs the Upstash skills. To do it by hand, follow the steps below.
+
+Create an index in the [Upstash Console](https://console.upstash.com/vector). See [Create an Index](https://upstash.com/docs/vector/overall/getstarted#create-an-index) in the docs for the steps.
 
 ## Basic Usage:
 
@@ -289,6 +291,16 @@ We have a [Discord](upstash.com/discord) for common problems. If you can't find 
 See [the documentation](https://upstash.com/docs/vector/sdks/ts/getting-started) for details.
 
 The npm package includes TypeScript source in `node_modules/@upstash/vector/src/` and documentation in `node_modules/@upstash/vector/docs/`. Start with `src/platforms/nodejs.ts` to explore the source.
+
+## Agent Skills
+
+The [`upstash-vector-js`](https://skills.sh/upstash/skills/upstash-vector-js) skill teaches coding agents how to use this SDK. Install it with:
+
+```bash
+npx skills add upstash/skills --skill upstash-vector-js
+```
+
+Leave out `--skill` to choose from all Upstash skills. See the [docs](https://upstash.com/docs/agent-resources/skills) for other ways to install them.
 
 ## Contributing
 
