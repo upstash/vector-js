@@ -62,5 +62,6 @@ export class UpsertCommand<TMetadata> extends Command<string> {
 const isVectorPayload = <TMetadata>(
   payload: VectorPayload<TMetadata> | DataPayload<TMetadata>
 ): payload is VectorPayload<TMetadata> => {
-  return "vector" in payload || "sparseVector" in payload;
+  const { vector, sparseVector } = payload as { vector?: number[]; sparseVector?: SparseVector };
+  return vector !== undefined || sparseVector !== undefined;
 };

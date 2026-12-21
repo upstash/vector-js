@@ -12,7 +12,7 @@ export class StartResumableQueryCommand<TMetadata> extends Command<
   constructor(payload: ResumableQueryPayload, namespace?: string) {
     let endpoint: ResumableQueryEndpointVariants = "resumable-query";
 
-    if ("data" in payload) {
+    if (payload.data !== undefined) {
       endpoint = "resumable-query-data";
     }
 
