@@ -99,8 +99,8 @@ for (const [platform, Client] of [
   ["nodejs", NodeClient],
   ["cloudflare", CloudflareClient],
   ] as const) {
-    describe(`${platform} retry backoff and malformed success responses`, () => {
-      test("calls backoff with the zero-based retry count before each retry", async () => {
+    describe(`${platform} backoff and malformed responses`, () => {
+      test("calls backoff with the retry count before each retry", async () => {
         const error = new TypeError("synthetic connection lost");
         const backoffCalls: number[] = [];
         const fetchMock = spyOn(globalThis, "fetch").mockResolvedValue(
@@ -108,7 +108,7 @@ for (const [platform, Client] of [
         );
         fetchMock.mockRejectedValueOnce(error);
         fetchMock.mockRejectedValueOnce(error);
-  
+
         const client = new Client({
           url: "https://offline.invalid",
           token: "synthetic",
@@ -121,20 +121,19 @@ for (const [platform, Client] of [
             },
           },
         });
-  
+
         await expect(
           client.upsert({ id: "doc-1", vector: [1, 0] })
         ).resolves.toBe("Success");
         expect(backoffCalls).toEqual([0, 1]);
         expect(fetchMock).toHaveBeenCalledTimes(3);
       });
-  
+
       test("does not call backoff after the final failed attempt", async () => {
         const error = new TypeError("synthetic connection lost");
         const backoffCalls: number[] = [];
-        const fetchMock =
-          spyOn(globalThis, "fetch").mockRejectedValue(error);
-  
+        const fetchMock = spyOn(globalThis, "fetch").mockRejectedValue(error);
+
         const client = new Client({
           url: "https://offline.invalid",
           token: "synthetic",
@@ -147,27 +146,27 @@ for (const [platform, Client] of [
             },
           },
         });
-  
+
         await expect(
           client.upsert({ id: "doc-1", vector: [1, 0] })
         ).rejects.toBe(error);
         expect(backoffCalls).toEqual([0, 1]);
         expect(fetchMock).toHaveBeenCalledTimes(3);
       });
-  
+
       for (const body of ["not json", "null", '"ok"', "42"]) {
-        test(`rejects a malformed success response body: ${body}`, async () => {
+        test(`rejects malformed success body: ${body}`, async () => {
           const fetchMock = spyOn(globalThis, "fetch").mockResolvedValue(
             new Response(body, { status: 200 })
           );
-  
+
           const client = new Client({
             url: "https://offline.invalid",
             token: "synthetic",
             enableTelemetry: false,
             retry: { retries: 2, backoff: () => 0 },
           });
-  
+
           await expect(
             client.upsert({ id: "doc-1", vector: [1, 0] })
           ).rejects.toThrow(`Unexpected response with status 200: ${body}`);
