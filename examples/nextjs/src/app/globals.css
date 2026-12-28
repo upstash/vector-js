@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+body {
+  @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+}
+
+@layer components {
+  .field {
+    @apply min-w-0 flex-1 rounded-md border border-neutral-300 bg-white p-2 dark:border-neutral-700 dark:bg-neutral-900;
+  }
+
+  .button {
+    @apply cursor-pointer rounded-md bg-[#00C98D] px-3 py-2 font-medium text-neutral-950 hover:bg-[#00b880] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-default disabled:opacity-60;
+  }
+
+  .panel {
+    @apply mt-6 rounded-md border border-neutral-200 bg-white px-3 py-2 dark:border-neutral-800 dark:bg-neutral-900;
+  }
+}

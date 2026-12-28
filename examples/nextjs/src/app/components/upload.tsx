@@ -11,6 +11,7 @@ export default function UploadData() {
     { text: 'Clouds are forming in the sky as the day progresses.' },
   ]);
   const [pending, setPending] = useState(false)
+  const [error, setError] = useState("")
   const [response, setResponse] = useState<string[]>([])
 
   const handleInputChange = (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,6 +29,7 @@ export default function UploadData() {
     }
 
     setPending(true)
+    setError("")
 
     
     try {
@@ -38,12 +40,14 @@ export default function UploadData() {
         method: 'POST',
         body: JSON.stringify(payload),
       });
+      if (!res.ok) throw new Error(`The API responded with ${res.status}`);
       const { result } = await res.json() as UpsertResponse;
       console.log(result);
       
       setResponse(result.map(({id}) => id))
     } catch (error) {
       console.error('Error uploading data:', error);
+      setError('The request failed. Check the environment variables and the server logs.');
     } finally {
       setPending(false)
     }
@@ -51,7 +55,7 @@ export default function UploadData() {
 
   return (
     <div>
-      <h2 className="text-lg text-balance opacity-60">
+      <h2 className="text-lg font-medium">
         We will start by upserting data to the index.
       </h2>
       
@@ -62,8 +66,8 @@ export default function UploadData() {
             type="text"
             value={field.text}
             onChange={(e) => handleInputChange(index, e)}
-            className="flex-1 p-2 border rounded-md"
-            placeholder={`Input ${index + 1}`}
+            className="field"
+            aria-label={`Input ${index + 1}`}
           />
         </div>
       ))}
@@ -73,15 +77,17 @@ export default function UploadData() {
         <button
           disabled={pending}
           onClick={handleSendData}
-          className={`p-2 bg-green-500 text-white rounded-md px-3 ${pending && "bg-gray-300"}`}
+          className="button"
         >
-          Upsert
+          {pending ? "Upserting..." : "Upsert"}
         </button>
       </div>
+
+      {error && <p role="alert" className="mt-4">{error}</p>}
       
       {response.length !== 0 && 
-        <div className="break-all bg-gray-100 rounded-md mt-6 px-3 py-2 w-96">
-          <h2 className="text-lg text-balance opacity-60 pb-2">
+        <div className="panel break-all">
+          <h2 className="pb-2 font-medium">
             Vector IDs:
           </h2>
           <ul>
