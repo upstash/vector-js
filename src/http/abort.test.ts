@@ -107,11 +107,13 @@ for (const [form, toOption] of [
     test("throws from an open resumable query", async () => {
       await withServer(0, async ({ url, requests }) => {
         const controller = new AbortController();
-        const { fetchNext, stop } = await newIndex(url, toOption(controller.signal)).resumableQuery({
-          vector: [1],
-          topK: 1,
-          maxIdle: 10,
-        });
+        const { fetchNext, stop } = await newIndex(url, toOption(controller.signal)).resumableQuery(
+          {
+            vector: [1],
+            topK: 1,
+            maxIdle: 10,
+          }
+        );
         controller.abort();
 
         await expectAbortError(fetchNext(1));
