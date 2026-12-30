@@ -1,5 +1,5 @@
 import type { NAMESPACE, SparseVector } from "@commands/client/types";
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 
 type NoInfer<T> = T extends infer U ? U : never;
 
@@ -43,11 +43,7 @@ type UpdateEndpointVariants = `update` | `update/${NAMESPACE}`;
 type UpdateCommandResponse = { updated: number };
 export class UpdateCommand<TMetadata> extends Command<UpdateCommandResponse> {
   constructor(payload: Payload<TMetadata>, opts?: UpdateCommandOptions) {
-    let endpoint: UpdateEndpointVariants = "update";
-
-    if (opts?.namespace) {
-      endpoint = withNamespace(endpoint, opts.namespace);
-    }
+    const endpoint: UpdateEndpointVariants = withOptionalNamespace("update", opts?.namespace);
 
     super(payload, endpoint);
   }

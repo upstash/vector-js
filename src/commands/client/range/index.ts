@@ -1,6 +1,6 @@
 import type { NAMESPACE, Vector } from "@commands/client/types";
 import type { Dict } from "@commands/client/types";
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 
 type RangeCommandPayload = {
   cursor: number | string;
@@ -22,11 +22,7 @@ export type RangeResult<TMetadata = Dict> = {
 
 export class RangeCommand<TMetadata> extends Command<RangeResult<TMetadata>> {
   constructor(payload: RangeCommandPayload, options?: RangeCommandOptions) {
-    let endpoint: RangeEndpointVariants = "range";
-
-    if (options?.namespace) {
-      endpoint = withNamespace(endpoint, options.namespace);
-    }
+    const endpoint: RangeEndpointVariants = withOptionalNamespace("range", options?.namespace);
 
     super(payload, endpoint);
   }

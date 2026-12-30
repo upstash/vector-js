@@ -1,4 +1,4 @@
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 import type { QueryResult } from "@commands/types";
 import type { ResumableQueryEndpointVariants, ResumableQueryPayload } from ".";
 
@@ -16,10 +16,6 @@ export class StartResumableQueryCommand<TMetadata> extends Command<
       endpoint = "resumable-query-data";
     }
 
-    if (namespace) {
-      endpoint = withNamespace(endpoint, namespace);
-    }
-
-    super(payload, endpoint);
+    super(payload, withOptionalNamespace(endpoint, namespace));
   }
 }

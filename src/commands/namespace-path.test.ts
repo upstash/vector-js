@@ -111,6 +111,38 @@ describe("namespace in request path", () => {
     expect(urls).toEqual([`${BASE}/fetch/42`, `${BASE}/delete-namespace/42`]);
   });
 
+  test.each([0, 0n, "0", ""])(
+    "namespace %p uses the same path as its string form",
+    async (value) => {
+      const urls = captureUrls();
+      const namespace = value as unknown as string;
+      const scoped = index.namespace(namespace);
+      const suffix = value === "" ? "" : "/0";
+
+      await scoped.fetch([1]);
+      await scoped.range({ cursor: 0, limit: 1 });
+      await scoped.query({ vector: [1], topK: 1 });
+      await index.queryMany([{ data: "hello", topK: 1 }], { namespace });
+      await scoped.resumableQuery({ vector: [1], topK: 1, maxIdle: 60 });
+      await index.upsert({ id: 1, vector: [1] }, { namespace });
+      await index.update({ id: 1, vector: [2] }, { namespace });
+      await index.delete(1, { namespace });
+      await index.reset({ namespace });
+
+      expect(urls).toEqual([
+        `${BASE}/fetch${suffix}`,
+        `${BASE}/range${suffix}`,
+        `${BASE}/query${suffix}`,
+        `${BASE}/query-data${suffix}`,
+        `${BASE}/resumable-query${suffix}`,
+        `${BASE}/upsert${suffix}`,
+        `${BASE}/update${suffix}`,
+        `${BASE}/delete${suffix}`,
+        `${BASE}/reset${suffix}`,
+      ]);
+    }
+  );
+
   test("a namespace that is not a string or number is not accepted", async () => {
     const urls = captureUrls();
     const value = { toString: () => "ns" } as unknown as string;

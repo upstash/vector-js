@@ -1,5 +1,5 @@
 import type { NAMESPACE, SparseVector } from "@commands/client/types";
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 
 type NoInfer<T> = T extends infer U ? U : never;
 
@@ -52,10 +52,7 @@ export class UpsertCommand<TMetadata> extends Command<string> {
       endpoint = isVectorPayload(payload) ? "upsert" : "upsert-data";
     }
 
-    if (opts?.namespace) {
-      endpoint = withNamespace(endpoint, opts.namespace);
-    }
-    super(payload, endpoint);
+    super(payload, withOptionalNamespace(endpoint, opts?.namespace));
   }
 }
 
