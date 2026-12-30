@@ -110,7 +110,7 @@ describe("DELETE", () => {
   });
 
   test("should throw when multiple delete criteria are provided", async () => {
-    expect(new DeleteCommand({ ids: ["1"], prefix: "test_" }).exec(client)).rejects.toThrow(
+    await expect(new DeleteCommand({ ids: ["1"], prefix: "test_" }).exec(client)).rejects.toThrow(
       "Only and only one of the ids, prefix, or filter must be provided."
     );
   });

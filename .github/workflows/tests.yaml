@@ -1,10 +1,20 @@
 name: Tests
 
 on:
-  workflow_call:
+  pull_request:
+  push:
+    branches:
+      - master
+  schedule:
+    - cron: "0 0 * * *" # daily
+
+permissions:
+  contents: read
 
 jobs:
   test:
+    # Fork PRs have no secrets and cannot publish the ci version.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     concurrency: test
 
@@ -236,6 +246,10 @@ jobs:
         working-directory: examples/nextjs
 
   release:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      id-token: write
+      contents: read
     name: Release
     concurrency: release
     needs:

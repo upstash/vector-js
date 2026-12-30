@@ -87,9 +87,9 @@ describe("Abort", () => {
     });
 
     try {
-      expect(index.reset()).rejects.toThrow("The operation timed out.");
-      expect(index.info()).resolves.toEqual(result);
-      expect(index.reset()).rejects.toThrow("The operation timed out.");
+      await expect(index.reset()).rejects.toThrow("The operation timed out.");
+      await expect(index.info()).resolves.toEqual(result);
+      await expect(index.reset()).rejects.toThrow("The operation timed out.");
     } catch (error) {
       server.stop(true);
       throw error;
