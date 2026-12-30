@@ -6,16 +6,14 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler dev",
     "start": "wrangler dev",
-    "test": "vitest",
-    "cf-typegen": "wrangler types"
+    "test": "bun test ci.test.ts",
+    "cf-typegen": "wrangler types --include-runtime=false"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.5.2",
-    "@cloudflare/workers-types": "^4.20240925.0",
-    "typescript": "^5.5.2",
-    "vitest": "2.0.5",
-    "wrangler": "^3.60.3",
-    "bun-types": "latest"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "bun-types": "latest",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@upstash/vector": "latest"
