@@ -1,6 +1,6 @@
 import type { NAMESPACE, Vector } from "@commands/client/types";
 import type { Dict } from "@commands/client/types";
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 
 type FetchCommandOptions = {
   includeMetadata?: boolean;
@@ -33,12 +33,8 @@ type FetchEndpointVariants = `fetch` | `fetch/${NAMESPACE}`;
 
 export class FetchCommand<TMetadata> extends Command<FetchResult<TMetadata>[]> {
   constructor([payload, opts]: [payload: FetchPayload, opts?: FetchCommandOptions]) {
-    let endpoint: FetchEndpointVariants = "fetch";
     const { namespace, ...restOpts } = opts ?? {};
-
-    if (namespace) {
-      endpoint = withNamespace(endpoint, namespace);
-    }
+    const endpoint: FetchEndpointVariants = withOptionalNamespace("fetch", namespace);
 
     if (Array.isArray(payload)) {
       super({ ids: payload, ...restOpts }, endpoint);

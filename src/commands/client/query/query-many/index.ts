@@ -1,4 +1,4 @@
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 import type { Requester } from "@http";
 import type {
   QueryCommandOptions,
@@ -24,11 +24,7 @@ export class QueryManyCommand<TMetadata> extends Command<QueryResult<TMetadata>[
     }
     endpoint = dataCount > 0 ? "query-data" : "query";
 
-    if (options?.namespace) {
-      endpoint = withNamespace(endpoint, options.namespace);
-    }
-
-    super(payload, endpoint);
+    super(payload, withOptionalNamespace(endpoint, options?.namespace));
     this.queryCount = payload.length;
   }
 

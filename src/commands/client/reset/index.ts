@@ -1,5 +1,5 @@
 import type { NAMESPACE } from "@commands/client/types";
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 
 type ResetEndpointVariants = `reset` | `reset/${NAMESPACE}` | `reset?all`;
 
@@ -8,14 +8,7 @@ export type ResetCommandOptions =
   | { namespace?: never; all?: true };
 export class ResetCommand extends Command<string> {
   constructor(options?: ResetCommandOptions) {
-    let endpoint: ResetEndpointVariants = "reset";
-
-    if (options?.namespace) {
-      endpoint = withNamespace(endpoint, options.namespace);
-    } else if (options?.all) {
-      endpoint = `${endpoint}?all`;
-    }
-
-    super([], endpoint);
+    const endpoint: ResetEndpointVariants = withOptionalNamespace("reset", options?.namespace);
+    super([], endpoint === "reset" && options?.all ? "reset?all" : endpoint);
   }
 }

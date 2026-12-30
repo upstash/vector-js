@@ -1,4 +1,4 @@
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 import type {
   QueryCommandOptions,
   QueryCommandPayload,
@@ -17,10 +17,6 @@ export class QueryCommand<TMetadata> extends Command<QueryResult<TMetadata>[]> {
       throw new UpstashError("Either data, vector or sparseVector should be provided.");
     }
 
-    if (options?.namespace) {
-      endpoint = withNamespace(endpoint, options.namespace);
-    }
-
-    super(payload, endpoint);
+    super(payload, withOptionalNamespace(endpoint, options?.namespace));
   }
 }

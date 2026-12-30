@@ -112,3 +112,9 @@ export const withNamespace = <TEndpoint extends string>(
   }
   return `${endpoint}/${encodeURIComponent(name as string)}`;
 };
+
+export const withOptionalNamespace = <TEndpoint extends string>(
+  endpoint: TEndpoint,
+  namespace?: string
+): TEndpoint | `${TEndpoint}/${string}` =>
+  namespace == null || namespace === "" ? endpoint : withNamespace(endpoint, namespace);

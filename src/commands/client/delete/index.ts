@@ -1,16 +1,12 @@
 import type { NAMESPACE } from "@commands/client/types";
-import { Command, withNamespace } from "@commands/command";
+import { Command, withOptionalNamespace } from "@commands/command";
 import type { DeleteCommandPayload } from "./types";
 
 type DeleteEndpointVariants = `delete` | `delete/${NAMESPACE}`;
 
 export class DeleteCommand extends Command<{ deleted: number }> {
   constructor(payload: DeleteCommandPayload, options?: { namespace?: string }) {
-    let endpoint: DeleteEndpointVariants = "delete";
-
-    if (options?.namespace) {
-      endpoint = withNamespace(endpoint, options.namespace);
-    }
+    const endpoint: DeleteEndpointVariants = withOptionalNamespace("delete", options?.namespace);
     if (typeof payload === "string" || typeof payload === "number") {
       super(
         {
