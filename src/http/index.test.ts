@@ -40,21 +40,6 @@ describe(new URL("", import.meta.url).pathname, () => {
 });
 
 describe("Abort", () => {
-  test("should abort the request", async () => {
-    const controller = new AbortController();
-    const signal = controller.signal;
-
-    const client = newHttpClient();
-    client.options.signal = signal;
-    const body = client.request({
-      body: ["set", "name", "hezarfen"],
-    });
-    controller.abort("Abort works!");
-
-    const bodyResponse = await body;
-    expect(bodyResponse.result).toEqual("Abort works!");
-  });
-
   const MOCK_SERVER_PORT = 8080;
   const SERVER_URL = `http://localhost:${MOCK_SERVER_PORT}`;
 

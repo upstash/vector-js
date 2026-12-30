@@ -105,7 +105,6 @@ export class HttpClient implements Requester {
 
   public async request<TResult>(req: UpstashRequest): Promise<UpstashResponse<TResult>> {
     const signal = this.options.signal;
-    const isSignalFunction = typeof signal === "function";
 
     const requestOptions = {
       cache: this.options.cache,
@@ -113,7 +112,7 @@ export class HttpClient implements Requester {
       headers: this.headers,
       body: JSON.stringify(req.body),
       keepalive: true,
-      signal: isSignalFunction ? signal() : signal,
+      signal: typeof signal === "function" ? signal() : signal,
     };
 
     let res: Response | null = null;
@@ -123,18 +122,8 @@ export class HttpClient implements Requester {
         res = await fetch([this.baseUrl, ...(req.path ?? [])].join("/"), requestOptions);
         break;
       } catch (error_) {
-        if (requestOptions.signal?.aborted && isSignalFunction) {
+        if (requestOptions.signal?.aborted) {
           throw error_;
-        } else if (requestOptions.signal?.aborted) {
-          const myBlob = new Blob([
-            JSON.stringify({ result: requestOptions.signal.reason ?? "Aborted" }),
-          ]);
-          const myOptions = {
-            status: 200,
-            statusText: requestOptions.signal.reason ?? "Aborted",
-          };
-          res = new Response(myBlob, myOptions);
-          break;
         }
         error = error_ as Error;
         if (i < this.retry.attempts) {
