@@ -60,18 +60,21 @@ export class Index<TIndexMetadata extends Dict = Dict> extends core.Index<TIndex
    * @see node_modules/@upstash/vector/docs/getting-started.mdx
    */
   constructor(config?: IndexConfig) {
-    const safeProcess = (typeof process === "undefined" ? {} : process) as Record<
-      string,
-      string | undefined
-    >;
+    let safeEnv: Record<string, string | undefined> | undefined;
+    const getProcessEnv = (): Record<string, string | undefined> => {
+      if (safeEnv === undefined) {
+        safeEnv = typeof process === "undefined" ? {} : (process?.env ?? {});
+      }
+      return safeEnv;
+    };
     const token =
       config?.token ??
-      safeProcess.NEXT_PUBLIC_UPSTASH_VECTOR_REST_TOKEN ??
-      safeProcess.UPSTASH_VECTOR_REST_TOKEN;
+      getProcessEnv().NEXT_PUBLIC_UPSTASH_VECTOR_REST_TOKEN ??
+      getProcessEnv().UPSTASH_VECTOR_REST_TOKEN;
     const url =
       config?.url ??
-      safeProcess.NEXT_PUBLIC_UPSTASH_VECTOR_REST_URL ??
-      safeProcess.UPSTASH_VECTOR_REST_URL;
+      getProcessEnv().NEXT_PUBLIC_UPSTASH_VECTOR_REST_URL ??
+      getProcessEnv().UPSTASH_VECTOR_REST_URL;
 
     if (!token) {
       throw new Error("UPSTASH_VECTOR_REST_TOKEN is missing!");
@@ -87,9 +90,8 @@ export class Index<TIndexMetadata extends Dict = Dict> extends core.Index<TIndex
       console.warn("The vector token contains whitespace or newline, which can cause errors!");
     }
 
-    const enableTelemetry = safeProcess.UPSTASH_DISABLE_TELEMETRY
-      ? false
-      : (config?.enableTelemetry ?? true);
+    const enableTelemetry =
+      config?.enableTelemetry !== false && !getProcessEnv().UPSTASH_DISABLE_TELEMETRY;
 
     const telemetryHeaders: Record<string, string> = enableTelemetry
       ? {
