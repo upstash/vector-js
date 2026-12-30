@@ -18,7 +18,7 @@ export class ResumableQuery<TMetadata extends Dict<unknown>> {
   private uuid?: string;
 
   start: () => Promise<StartResumableQueryResult<TMetadata>>;
-  fetchNext: (additionalK: number) => Promise<QueryResult[]>;
+  fetchNext: (additionalK: number) => Promise<QueryResult<TMetadata>[]>;
   stop: () => Promise<string>;
 
   constructor(payload: ResumableQueryPayload, client: Requester, namespace?: string) {
